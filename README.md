@@ -28,3 +28,7 @@ T-K-233 contributed the six unmodified parameter files in [BAM PR #20](https://g
 [Request another actuator model or operating condition](https://robotasset.qinhuanfireflyhk.chatgpt.site/en/request?intent=buy-model&entry=simulation&utm_source=github&lp=simulation&v=outcome&utm_campaign=round1_us_sg&utm_content=sts3215_12v_replay)
 
 [Report a replay or integration result](https://github.com/phynectra/sts3215-12v-replay/issues). Include the fit and operating conditions you used.
+
+## Contact
+
+[Phynectra Robotics website](https://robotasset.qinhuanfireflyhk.chatgpt.site/en) · [contact@phynectra.com](mailto:contact@phynectra.com)
