@@ -1,0 +1,62 @@
+[
+  {
+    "fit": "m1",
+    "mae_mrad": 20.78094,
+    "per_trajectory_mrad": {
+      "lift_and_drop": 59.82892,
+      "sin_sin": 5.48417,
+      "sin_time_square": 7.08734,
+      "up_and_down": 10.72332
+    }
+  },
+  {
+    "fit": "m2",
+    "mae_mrad": 12.31655,
+    "per_trajectory_mrad": {
+      "lift_and_drop": 27.72509,
+      "sin_sin": 5.62505,
+      "sin_time_square": 6.38477,
+      "up_and_down": 9.53131
+    }
+  },
+  {
+    "fit": "m3",
+    "mae_mrad": 12.04001,
+    "per_trajectory_mrad": {
+      "lift_and_drop": 26.24918,
+      "sin_sin": 6.09482,
+      "sin_time_square": 9.98525,
+      "up_and_down": 5.8308
+    }
+  },
+  {
+    "fit": "m4",
+    "mae_mrad": 10.54468,
+    "per_trajectory_mrad": {
+      "lift_and_drop": 20.98631,
+      "sin_sin": 5.5883,
+      "sin_time_square": 7.33146,
+      "up_and_down": 8.27267
+    }
+  },
+  {
+    "fit": "m5",
+    "mae_mrad": 10.25387,
+    "per_trajectory_mrad": {
+      "lift_and_drop": 23.66131,
+      "sin_sin": 5.16986,
+      "sin_time_square": 5.95835,
+      "up_and_down": 6.22596
+    }
+  },
+  {
+    "fit": "m6",
+    "mae_mrad": 10.48418,
+    "per_trajectory_mrad": {
+      "lift_and_drop": 24.26061,
+      "sin_sin": 4.61052,
+      "sin_time_square": 6.2474,
+      "up_and_down": 6.81818
+    }
+  }
+]

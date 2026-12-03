@@ -1,0 +1,15 @@
+Six unmodified contributor BAM parameters, by T-K-233, from Rhoban/bam PR #20. Apache-2.0 for these files.
+Source https://github.com/T-K-233/bam/tree/ca3b3a3bae9373017ff75e37f3e486cdb782049b/bam/params/feetech_sts3215_12V
+This bench unit uses 12 V, firmware 3.10, model 777, with its acceleration profile disabled. Retail suffix unconfirmed.
+The PR is open. Use the pinned fork runtime (Python 3.12), which registers sts3215_12v.
+Example: python -m pip install git+https://github.com/T-K-233/bam.git@ca3b3a3bae9373017ff75e37f3e486cdb782049b
+The original raw data remain at https://github.com/T-K-233/bam/releases/tag/sts3215-12v-bam-data-v1.
+Run python replay_sts3215_12v.py feetech_sts3215_12V_raw.zip from this folder after obtaining the author's archive.
+The Phynectra replay compares the same P=8 recordings with the pinned BAM native simulator. It introduces no new physical measurements.
+Per-file SHA-256:
+2ff3537ff5dc3bb4804deb6aeb64c277b4e4795e92b3b59db64ff12cd471c2ba  parameters/m1.json
+20392568c49f139824daca154e0424296ac447ba5676c20e9209cb4f3f146446  parameters/m2.json
+52544e817e6e81f8ce01a00539dd733de6a405fae9bdd411f8e6f74b01ff9bbc  parameters/m3.json
+3fdf0938be1cb8139d4f0a21468fbd39767656b42c644dd6e93e58899486f302  parameters/m4.json
+eeab7968e6ae066ff819a40abacbe7f3d12064fc8358d08af4b0844d7da00830  parameters/m5.json
+597c6884cdad4bf89921bcbd597379877ac741d5e7f2707bb25a70e00bf086a4  parameters/m6.json
