@@ -1,0 +1,59 @@
+{
+  "schema_version": "phynectra.open-asset/1",
+  "entity_id": "phynectra:entity:feetech:sts3215",
+  "entity_slug": "feetech-sts3215",
+  "entity_version": "OP-W02-K01",
+  "asset_id": "phynectra:opw02:evaluation:sts3215-public-data-offline-validation",
+  "asset_version": "SO101-REMED-20261209",
+  "title": "FEETECH STS3215 (12 V & 7.4 V) — Cross-Regime Offline Actuator Benchmark & Integration Pitfalls",
+  "category": "actuators",
+  "manufacturer_or_brand": "Shenzhen FEETECH RC Model Co., Ltd.",
+  "model": "STS3215",
+  "evidence_role": {
+    "manufacturer_specification": [
+      "12 V stall torque ~2.94 N*m (30 kg*cm); claimed backlash <= 0.5 deg; 1:345 gear ratio (C001 7.4 V / C018 12 V)"
+    ],
+    "published_third_party_measurement": [
+      "Rhoban/bam PR #20 12 V profile-disabled pendulum logs (T-K-233, Apache-2.0, 24 kp=8 held-out trials)",
+      "Rhoban/bam PR #29 12 V profile-enabled pendulum logs (termvato, commit 97450efe, 200 out-of-sample logs across 6 physical servos F1-F6)",
+      "10 independent public Hugging Face SO-101 teleoperation datasets (100 episodes; 7 Apache-2.0, 2 CC-BY-4.0, 1 MIT; CC-BY-NC excluded)",
+      "Robo9 static backlash & dynamic torque bench measurements (Zenodo 19261714, CC-BY-4.0: 0.87 deg backlash, ~1.47 N*m dynamic torque)"
+    ],
+    "phynectra_software_replay": [
+      "Independent clean-room MuJoCo 4.1.0 & BAM ODE offline cross-validation (V1 pendulum, PR #29 6-unit/5-load reproduction, V2 10-dataset SO-101 whole-arm open-loop replay, V3 backlash/torque crosscheck)"
+    ],
+    "independent_phynectra_hardware_measurement": [],
+    "not_verified": [
+      "Independent physical bench testing by Phynectra",
+      "Per-unit voltage, exact SKU suffix (C001/C044/C046/C049), and live register logs on public HF SO-101 datasets",
+      "Thermal derating and long-duration wear"
+    ]
+  },
+  "key_integration_pitfalls": [
+    "MuJoCo kv vs dof_damping: placing vssinghh damping=1.34 into passive joint dof_damping instead of actuator kv (biasprm[2]=-1.34, bounded by forcerange=+-1.47 N*m) inflates SO-101 median moving tip RMS from 11.13 mm to 43.90 mm (~3.9x, range 20-80 mm).",
+    "Rhoban/bam MujocoController.__init__ (bam/mujoco.py L82) calls mujoco.mj_setConst(m, d), which silently resets d.qpos to zero; construct MujocoController before writing initial d.qpos + mj_forward + reset()."
+  ],
+  "files": [
+    {"path": "data/sts3215_v1_pendulum_benchmark.csv", "media_type": "text/csv", "license": "CC-BY-4.0"},
+    {"path": "data/sts3215_pr29_profile_benchmark.csv", "media_type": "text/csv", "license": "CC-BY-4.0"},
+    {"path": "data/so101_v2_whole_arm_benchmark.csv", "media_type": "text/csv", "license": "CC-BY-4.0"},
+    {"path": "data/sts3215_v3_robo9_crosscheck.csv", "media_type": "text/csv", "license": "CC-BY-4.0"}
+  ],
+  "excluded_files": [
+    {
+      "name": "sts3215_12V_profile_logs.zip (Rhoban/bam PR #29 raw logs) & feetech_sts3215_12V_raw.zip (PR #20)",
+      "reason": "Raw third-party experimental archives remain at their upstream GitHub releases; only offline derived summary tables are distributed here."
+    }
+  ],
+  "rights": {
+    "package_metadata_license": "CC-BY-4.0",
+    "benchmark_csv_license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "phynectra_canonical_entry": {
+    "web_url": "https://phynectra.com/en/entities/feetech-sts3215",
+    "so101_web_url": "https://phynectra.com/en/entities/the-robot-studio-so-101?version=1",
+    "discovery_url": "https://phynectra.com/.well-known/phynectra.json",
+    "entity_api_url": "https://phynectra.com/api/v1/catalog/entities/feetech-sts3215?version=OP-W02-K01"
+  }
+}

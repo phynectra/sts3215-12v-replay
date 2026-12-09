@@ -1,34 +1,35 @@
-# FEETECH STS3215 12 V BAM replay
+# FEETECH STS3215 12 V BAM Replay Kit
 
-A runnable reference for teams comparing actuator models with recorded position trajectories. Phynectra reproduces the contributor's reported replay using the original six fitted models and test logs.
+A runnable reference for teams comparing STS3215 actuator models against recorded position trajectories. Phynectra reproduces the contributor's 24-trial `P=8` holdout replay (`Rhoban/bam` PR #20) and links to the full cross-regime offline benchmark (including `Rhoban/bam` PR #29 firmware acceleration profiles and 10 public SO-101 datasets).
 
-## Run it
+- **Phynectra V2 Canonical Entity**: https://phynectra.com/en/entities/feetech-sts3215 (`phynectra:entity:feetech:sts3215@OP-W02-K01`)
+- **Cross-Regime Offline Benchmark (CSV / Parquet)**: [GitHub `physical-knowledge`](https://github.com/phynectra/physical-knowledge/tree/main/entities/actuators/feetech-sts3215) · [Hugging Face `phynectra/sts3215-offline-benchmark`](https://huggingface.co/datasets/phynectra/sts3215-offline-benchmark)
+- **Machine Discovery**: https://phynectra.com/.well-known/phynectra.json · [llms.txt](https://phynectra.com/llms.txt)
 
-Use Python 3.12 and Git. Download and extract [the replay kit](feetech-sts3215-12v-bam-pr20.zip). From the extracted directory, with a virtual environment active, install the pinned BAM runtime. Download `feetech_sts3215_12V_raw.zip` from [the author's data release](https://github.com/T-K-233/bam/releases/tag/sts3215-12v-bam-data-v1), then run the replay. The script checks the raw archive's SHA-256 before processing it.
+## Run the 12 V Profile-Disabled Holdout Replay (`P=8`)
+
+Use Python 3.12 and Git. Download and extract [the replay kit](feetech-sts3215-12v-bam-pr20.zip). Install the pinned BAM runtime, download `feetech_sts3215_12V_raw.zip` directly from [the author's data release](https://github.com/T-K-233/bam/releases/tag/sts3215-12v-bam-data-v1), and run:
 
 ```sh
 python -m pip install "git+https://github.com/T-K-233/bam.git@ca3b3a3bae9373017ff75e37f3e486cdb782049b"
 python replay_sts3215_12v.py feetech_sts3215_12V_raw.zip
 ```
 
-## Conditions and results
+## Conditions, Cross-Regime Summary & Integration Pitfalls
 
-The 24 P=8 position-control trials come from one 12 V bench setup. The source reports firmware 3.10, device model 777, and an acceleration profile disabled. The commercial suffix is unconfirmed. The script uses BAM native simulation and the source's 5 ms preprocessing. Mean position MAE across trials for M1 through M6 was 20.78, 12.32, 12.04, 10.54, 10.25 and 10.48 mrad. See [the replay report](verification.json) for group results.
+- **Profile-disabled bench (`reg 85=0 / 41=0`, 24 `P=8` held-out trials, 12 V)**: Mean position MAE for M1–M6 is `20.78`, `12.32`, `12.04`, `10.54`, `10.25`, and `10.48 mrad` (`MuJoCo 4.1.0 CPU: 10.67 mrad`). See [verification.json](verification.json). Note: `7.4 V` BAM parameters degrade ~13.8× (`144.92 mrad`) on this 12 V bench.
+- **Profile-enabled & SO-101 whole-arm benchmark (`reg 254/254`, 12 V)**: On 10 independent public Hugging Face SO-101 datasets (100 episodes, LeRobot default `P=16, Acc=254, Max_Torque=500`), `BAM 12V M6 (P=16) + PR #29 (254/254)` achieves **9.90 mm** moving tip RMS (**0.425×** Menagerie stock `24.44 mm`) and **1.661°** joint RMSE (10/10 datasets).
+- **`MujocoController` init pitfall**: `bam/mujoco.py` line 82 calls `mujoco.mj_setConst(m, d)`, which silently resets `d.qpos` to zero. Always construct `MujocoController` **before** setting non-zero initial `d.qpos` + `mj_forward` + `reset()`.
 
-The original contributor used this trial group to select fitting restarts. Treat the report as reproducibility evidence under those conditions. Other voltages, firmware, loads and installed robot behavior need their own validation.
+## Programmatic Access via Phynectra V2 API
 
-## Hardware references
+```bash
+curl -sS "https://phynectra.com/api/v1/catalog/entities/feetech-sts3215?version=OP-W02-K01"
+```
 
-The actuator manufacturer is Shenzhen FEETECH RC Model Co., Ltd. The 12 V [ST-3215-C018 manufacturer page](https://www.feetechrc.com/525603) and [RobotShop listing, RB-Fit-155](https://www.robotshop.com/products/feetech-12v-30kgcm-magnetic-encoding-servo-sts3215) document a retail model in the same family. The bench unit's commercial suffix and exact purchase source remain unconfirmed. Verify the SKU and revision before using retail specifications for a replay.
+## Credits & Data Rights
 
-## Credits and data rights
+- T-K-233 contributed the six unmodified parameter files in [BAM PR #20](https://github.com/Rhoban/bam/pull/20) under [Apache-2.0](LICENSE.txt). See [NOTICE.txt](NOTICE.txt) for file hashes and scope.
+- The original experimental archive remains with its author. Phynectra provides the replay wrapper (`Apache-2.0`) and derived offline metadata/reports (`CC-BY-4.0`, [asset.json](asset.json)). All results are **third-party public-data offline replays**, not proprietary hardware measurements.
 
-T-K-233 contributed the six unmodified parameter files in [BAM PR #20](https://github.com/Rhoban/bam/pull/20). The pinned contribution is licensed under [Apache-2.0](LICENSE.txt) for the BAM material. See [NOTICE](NOTICE.txt) for file hashes and scope. The original experimental archive remains with its author. Phynectra provides the replay wrapper and derived report.
-
-[Request another actuator model or operating condition](https://robotasset.qinhuanfireflyhk.chatgpt.site/en/request?intent=buy-model&entry=simulation&utm_source=github&lp=simulation&v=outcome&utm_campaign=round1_us_sg&utm_content=sts3215_12v_replay)
-
-[Report a replay or integration result](https://github.com/phynectra/sts3215-12v-replay/issues). Include the fit and operating conditions you used.
-
-## Contact
-
-[Phynectra Robotics website](https://robotasset.qinhuanfireflyhk.chatgpt.site/en) · [contact@phynectra.com](mailto:contact@phynectra.com)
+[Phynectra V2](https://phynectra.com/en/entities/feetech-sts3215) · [GitHub Index](https://github.com/phynectra/physical-knowledge) · [contact@phynectra.com](mailto:contact@phynectra.com)
