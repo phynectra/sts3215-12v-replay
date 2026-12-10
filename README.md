@@ -22,6 +22,29 @@ A runnable reference for teams comparing STS3215 actuator models against recorde
 1. **MuJoCo `kv` vs. `dof_damping`**: Put `damping=1.34` in actuator `kv` (`biasprm[2]=-1.34`), **not** passive joint `dof_damping` (inflates median tip RMS from `11.13 mm` → **`43.90 mm`**, ~3.9×).
 2. **`Rhoban/bam` `MujocoController.__init__`**: Older commits called `mj_setConst(m, d)` and silently reset `d.qpos` to zero (fixed in latest `Rhoban/bam` `master`; always call `reset()` after setting non-zero initial `qpos`).
 
+### Copy-Paste MuJoCo `<actuator>` XML (FEETECH STS3215-C018, 12 V)
+
+```xml
+<!-- Canonical reference: https://phynectra.com/en/entities/feetech-sts3215#quick-answer -->
+<!--
+  Actuator: FEETECH STS3215-C018 (12.0 V, 1:345 metal gear)
+  Source:   https://github.com/Rhoban/bam/blob/500f23f3deb9/bam/params/feetech_sts3215_12V/m6.json
+  Commit:   Rhoban/bam v1.1.0 (500f23f3deb9); offline SO-101 replay on PR #29 (97450efe)
+  Evidence: public_data_offline_validation (10 public SO-101 datasets: 9.90 mm tip RMS, 1.661 deg joint RMSE with BAM M6 + reg 254/254)
+  Warning:  Stock MuJoCo <position> omits BAM Stribeck/load-friction & firmware Acc=254 ramp.
+            7.4 V variants (C001/C044/C046) are UNVERIFIED on held-out sets; do NOT reuse 12 V C018 params on 7.4 V.
+-->
+<default>
+  <default class="feetech_sts3215_12v_c018">
+    <joint armature="0.02342" damping="0.56" frictionloss="0.14907"/>
+    <position kp="13.37" kv="0.0" forcerange="-2.94 2.94"/>
+  </default>
+</default>
+<actuator>
+  <position class="feetech_sts3215_12v_c018" name="sts3215_joint_act" joint="test_joint"/>
+</actuator>
+```
+
 ## Run the 12 V Profile-Disabled Holdout Replay (`P=8`)
 
 Use Python 3.12 and Git. Download and extract [the replay kit](feetech-sts3215-12v-bam-pr20.zip). Install the pinned BAM runtime, download `feetech_sts3215_12V_raw.zip` directly from [the author's data release](https://github.com/T-K-233/bam/releases/tag/sts3215-12v-bam-data-v1), and run:
