@@ -34,6 +34,17 @@ Paste these 3 lines into your repo's agent rules so Claude Code, Cursor, Codex, 
 
 *(Controlled internal VL4 Coding Agent A/B evaluation on SO-101 STS3215: 0 ambiguous web searches, additional -12.4% tip RMS reduction, and 2 silent MuJoCo pitfalls avoided.)*
 
+### 🛠️ 1-Line CLI: `so101-sim-check` (Compare 5 Models & Export MuJoCo XML)
+
+Run directly on your own SO-101 LeRobot `.parquet` or `.csv` episode (or `--demo` for an instant smoke test):
+
+```bash
+pip install "git+https://github.com/phynectra/sts3215-12v-replay.git"
+so101-sim-check --demo --export-xml so101_actuators.xml
+# On your own LeRobot episode (install pyarrow for .parquet):
+so101-sim-check --trajectory episode_000000.parquet --export-xml so101_actuators.xml
+```
+
 ### Copy-Paste MuJoCo `<actuator>` XML (FEETECH STS3215-C018, 12 V)
 
 ```xml

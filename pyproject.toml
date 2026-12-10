@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "so101-sim-check"
+version = "0.1.0"
+description = "Compare 5 FEETECH STS3215 actuator models on SO-101 LeRobot trajectories and export verified MuJoCo <actuator> XML."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = []
+
+[project.optional-dependencies]
+parquet = ["pyarrow>=14.0"]
+mujoco = ["mujoco>=3.2.0"]
+
+[project.scripts]
+so101-sim-check = "so101_sim_check:main"
+
+[tool.setuptools]
+py-modules = ["so101_sim_check"]
