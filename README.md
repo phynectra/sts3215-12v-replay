@@ -6,6 +6,22 @@ A runnable reference for teams comparing STS3215 actuator models against recorde
 - **Cross-Regime Offline Benchmark (CSV / Parquet)**: [GitHub `physical-knowledge`](https://github.com/phynectra/physical-knowledge/tree/main/entities/actuators/feetech-sts3215) · [Hugging Face `phynectra/sts3215-offline-benchmark`](https://huggingface.co/datasets/phynectra/sts3215-offline-benchmark)
 - **Machine Discovery**: https://phynectra.com/.well-known/phynectra.json · [llms.txt](https://phynectra.com/llms.txt)
 
+## ⚡ 10-Second STS3215 / SO-101 Model Cheat Sheet
+
+> **Full quick-answer & versioned API**: https://phynectra.com/en/entities/feetech-sts3215#quick-answer · [Common pitfalls](https://phynectra.com/en/entities/feetech-sts3215#common-pitfalls)  
+> *(All numbers below are third-party public-data offline replays on MuJoCo 4.1.0 across 10 independent HF SO-101 datasets / 100 episodes; not proprietary hardware measurements.)*
+
+| Regime / Need | Recommended Model | Moving Tip RMS (SO-101) | Joint RMSE | Notes |
+|---|---|---:|---:|---|
+| **12 V SO-101 (`P=16, Acc=254`, highest accuracy)** | `Rhoban/bam` (`v1.1.0` / PR #29 `254/254`) + `12V/m6.json` | **9.90 mm** (`0.425×` stock) | **1.66°** | Zero whole-arm tuning; 10/10 better than stock |
+| **12 V SO-101 (Pure MJCF, no Python loop)** | `mujoco_menagerie#368` (`so101_servo.xml`) or `vssinghh/so101-mjlab` | **11.13–11.26 mm** (`0.49–0.51×`) | **1.92–2.13°** | Both match ~100 ms real lag (10/10 better than stock) |
+| **12 V Profile-Disabled (`reg 85=0, 41=0`)** | `Rhoban/bam` mainline `feetech_sts3215_12V/m6.json` | `0.60°` MAE (pendulum) | — | **Never mix 7.4 V params on 12 V** (~13.8× error mismatch) |
+| **Baseline (avoid for sim2real)** | Menagerie stock `so101.xml` (`kp=998.22`) | 24.44 mm (`1.00×`) | 3.55° | Too stiff (~33 ms lag vs ~100 ms real) |
+
+**Two critical pitfalls before you copy parameters:**
+1. **MuJoCo `kv` vs. `dof_damping`**: Put `damping=1.34` in actuator `kv` (`biasprm[2]=-1.34`), **not** passive joint `dof_damping` (inflates median tip RMS from `11.13 mm` → **`43.90 mm`**, ~3.9×).
+2. **`Rhoban/bam` `MujocoController.__init__`**: Older commits called `mj_setConst(m, d)` and silently reset `d.qpos` to zero (fixed in latest `Rhoban/bam` `master`; always call `reset()` after setting non-zero initial `qpos`).
+
 ## Run the 12 V Profile-Disabled Holdout Replay (`P=8`)
 
 Use Python 3.12 and Git. Download and extract [the replay kit](feetech-sts3215-12v-bam-pr20.zip). Install the pinned BAM runtime, download `feetech_sts3215_12V_raw.zip` directly from [the author's data release](https://github.com/T-K-233/bam/releases/tag/sts3215-12v-bam-data-v1), and run:
